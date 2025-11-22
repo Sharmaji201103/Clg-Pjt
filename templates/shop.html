@@ -1,0 +1,99 @@
+{% include 'header.html' %}
+{% load static %}
+
+<header class="border-bottom center" style="text-align: center;">
+    <div class="form-inline" id="shop-text">
+        <span class="mr-md-auto"><b>{{product_count}}</b> items found.</span>
+    </div>
+</header>
+<section class="section-pagetop">
+    <div class="container" id="shop-container-1">
+        {% if 'search' in request.path %}
+        <h2 class="title-page">Search Result</h2>
+        {% else %}
+        <h2 class="title-page">Our Site</h2>
+        {% endif %}
+    </div>
+</section>
+
+
+<div class="container">
+    <div class="row" style="width: 100%;">
+        <aside class="col-md-3 pe-5">
+            <div class="card" style="width: 18rem;border: none;border-radius: 20px;">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><a href="{% url 'store' %}">All Products</a></li>
+                    {% for category in links %}
+                    <li class="list-group-item" style="border-top: 1px solid rgba(255, 255, 255, 0.194);"><a
+                            href="{{category.get_url}}">{{category.category_name}}</a></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </aside>
+        <main class="col-md-9 ps-5">
+            <div class="row">
+                {% if products %}
+                {% for product in products %}
+                <div class="col-3 mt-4">
+                    <div class="card" id="cardbody" style="text-align: center; background-color: rgb(26, 19, 19); ">
+                        <a href="{{product.get_url}}" class="img-wrap"><img src="{{product.images.url}}"
+                                class="card-img-top" alt="..." height="200"></a>
+                        <div class="card-body">
+                            <h5 class="card-title-shop">{{product.product_name}}</h5>
+                        </div>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">$ {{product.price}}</li>
+                        </ul>
+                        <div class="card-body-shop" style="height: 35px;padding-top: 6px;">
+                            <a href="{% url 'add_cart' product.id %}" class="card-link-shop" type="button">Add to
+                                cart</a>
+                        </div>
+                    </div>
+                </div>
+
+                {% endfor %}
+                {% else %}
+                <div>
+                    <h2>No result found...Please try again</h2>
+                </div>
+                {% endif %}
+            </div>
+
+        </main>
+    </div>
+
+
+</div>
+<div class="row">
+    <div class="col-4"></div>
+    <div class="col-4">
+        <nav class="mt-4" aria-label="Page navigation sample" style="float: center;color: white;">
+            {% if products.has_other_pages %}
+            <ul class="pagination ">
+                {% if products.has_previous %}
+                <li class="page-item "><a class="page-link bg-dark" href="?page={{products.previous_page_number}}">Previous</a>
+                </li>
+                {% else %}
+                <li class="page-item "><a class="page-link bg-dark" href="#">Previous</a></li>
+                {% endif %}
+
+                {% for i in products.paginator.page_range %}
+                {% if products.number == i %}
+                <li class="page-item active"><a class="page-link" href="#">{{i}}</a></li>
+                {% else %}
+                <li class="page-item"><a class="page-link  bg-dark" href="?page={{i}}">{{i}}</a></li>
+                {% endif %}
+                {% endfor %}
+
+                {% if products.has_next %}
+                <li class="page-item"><a class="page-link  bg-dark  " href="?page={{products.next_page_number}}">Next</a></li>
+                {% else %}
+                <li class="page-item "><a class="page-link  bg-dark" href="#">Next</a></li>
+                {% endif %}
+            </ul>
+            {% endif %}
+        </nav>
+    </div>
+    <div class="col-4"></div>
+</div>
+{% include 'footer.html' %}

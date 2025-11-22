@@ -1,0 +1,102 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'website.css' %}">
+    <link rel="stylesheet" href="{% static 'carouscel.css' %}">
+    <link rel="stylesheet" href="{% static 'games.css' %}">
+    <link rel="stylesheet" href="{% static 'shop.css' %}">
+    <link rel="stylesheet" href="{% static 'support.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <!-- <script src="{% static 'script.js' %}" type="text/javascript"></script> -->
+    <script
+        src="https://www.paypal.com/sdk/js?client-id=AeOw-tT7DECSeYtxao8gI5jZGDM9fL04NjjRhd91UiTdQnZuzN98itjSnD0HdGCvC6BvxwROet38k73A&currency=USD"></script>
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Play:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body style="background-color: black;">
+    <nav class="navbar">
+        <div class="navbar-container" style="width: 90%;">
+
+            <!-- Logo -->
+            <div class="logo" style="float: left;">
+                <a class="{% if request.path == '/blog/' %}active{% endif %} navbar-brand" href="/">
+                    <img src="/static/56ee3caf-3574-4477-ac85-c98cea3f6127.png" width="55px" height="55px"></a>
+            </div>
+
+            <!-- Nav Links -->
+            <ul class="nav-links">
+                <li class="nav-item">
+                    <a class="{% if request.path == '/games/' %}active{% endif %} nav-link" aria-current="page"
+                        href="{% url 'games' %}" id="navelements">Games</a>
+                </li>
+                <li class="nav-item">
+                    <a class="{% if request.path == '/store/' %}active{% endif %} nav-link" href="{% url 'store' %}"
+                        id="navelements">Store</a>
+                </li>
+                <li class="nav-item">
+                    <div class="dropdown" >
+                        <a class="btn btn-secondary dropdown-toggle" data-bs-toggle="dropdown"
+                            id="navelements" type="aria-hidden" style="background-color: rgba(240, 248, 255, 0); border: none;">Categories</a>
+                        <ul class="dropdown-menu bg-black">
+                            {% for category in links %}
+                            <li><a class="dropdown-item" href="{{category.get_url}}">{{category.category_name}} </a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </li>
+                <!-- <li class="nav-item">
+                    <a class="{% if request.path == '/cart/' %}active{% endif %} nav-link" href="{% url 'cart' %}"
+                        id="navelements">Cart</a>
+                </li> -->
+                <li class="nav-item">
+                    <a class="{% if request.path == '/support/' %}active{% endif %} nav-link" href="{% url 'support' %}"
+                        id="navelements">Support</a>
+                </li>
+            </ul>
+
+            <!-- Search -->
+            <form action="{% url 'search' %}" class="search">
+                <div class="search-cart" style="padding-left: 20px;">
+                    <div class="search-container ">
+                        <input type="search" placeholder="Search..." name="keyword">
+                        <span><button href="" type="submit"
+                                style="border: none;background-color: rgba(165, 42, 42, 0);cursor: pointer;">🔍</button></span>
+                    </div>
+                </div>
+            </form>
+            <div class="col-lg-3 col-sm-6 col-8 order-2 order-lg-3">
+                <div class="d-flex justify-content mb-3 mb-lg-0" style="float: right;">
+                    {% if user.id is None %}
+                    <div class="widget-header">
+                        <small class="title text" style="color: rgb(80, 79, 77);">Welcome guest!</small>
+                        <div>
+                            <a href="{% url 'login' %}">Sign in</a> <span class="dark-transp"> | </span>
+                            <a href="{% url 'register' %}"> Register</a>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="widget-header">
+                        <small class="title text" style="color: rgb(80, 79, 77);">Welcome {{user.first_name}}!</small>
+                        <div>
+                            <a href="{% url 'dashboard' %}">DashBoard</a> <span class="dark-transp"> | </span>
+                            <a href="{% url 'logout' %}"> Logout</a>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div> <!-- widgets-wrap.// -->
+            </div>
+            <div class="cart-icon" title="Cart" style="padding-right: 10px;"><a class="{% if request.path == '/cart/' %}active{% endif %} nav-link" href="{% url 'cart' %}" >🛒</a></div>
+        </div>
+    </nav>

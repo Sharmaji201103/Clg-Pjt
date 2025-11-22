@@ -1,0 +1,305 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: black;
+    color: white;
+}
+
+.navbar {
+    background-color: black;
+    padding: 15px 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.navbar-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    justify-content: space-between;
+    width: 80%;
+    margin: auto;
+}
+
+@media (min-width: 768px) {
+    .navbar-container {
+        flex-direction: row;
+    }
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+}
+
+.nav-links {
+    display: flex;
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    padding-top: 10px;
+}
+
+.dropdown ul li a:hover {
+    color: rgb(5, 3, 3);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.nav-links a:hover {
+    color: #ccc;
+}
+
+.search-container {
+    width: 100%;
+    max-width: 300px;
+    position: relative;
+}
+
+.search-container input[type="search"] {
+    width: 100%;
+    padding: 8px 35px 8px 12px;
+    border-radius: 20px;
+    border: none;
+    background-color: #222;
+    color: white;
+    outline: none;
+}
+
+.search-container span {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: gray;
+}
+
+.search-cart {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.search-container {
+    position: relative;
+    max-width: 250px;
+    width: 100%;
+}
+
+
+.cart-icon {
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.cart-icon:hover {
+    color: #ccc;
+}
+
+a {
+    text-decoration: none;
+    color: rgb(218, 205, 205);
+}
+
+#second-navbar {
+    background-color: rgb(163, 161, 161);
+    text-align: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+#row1 {
+    margin-left: 1.25px;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+
+#innerrow1 {
+    height: 100px;
+    width: 600px;
+    color: rgb(207, 198, 198);
+}
+
+
+.dropdown-item {
+    color: rgb(234, 240, 233);
+}
+
+#customer-support-main {
+    border-top: 1px solid white;
+    border-bottom: 1px solid white;
+    height: 240px;
+    background-color: rgb(63, 65, 64);
+}
+
+#customer-support {
+    align-items: center;
+    justify-content: center;
+    display: flex;
+}
+
+#customer-support-text {
+    text-align: center;
+    margin-top: 70px;
+    color: whitesmoke;
+}
+
+#customer-support-text-button {
+    background-color: black;
+    border-radius: 20px;
+    border: none;
+    width: 150px;
+    height: 30px;
+    font-size: 20px;
+    color: white;
+}
+
+#customer-support-text-button:hover {
+    border-color: rgb(233, 233, 233);
+    background-color: gray;
+    color: black;
+}
+
+#customer-support-button {
+    background-color: black;
+    color: gray;
+    width: 150px;
+    height: 150px;
+    font-size: 70px;
+    border: none;
+    border-radius: 100px;
+
+}
+
+#customer-support-button:hover {
+    border-color: rgb(233, 233, 233);
+    background-color: gray;
+    color: black;
+    border: 5px solid;
+}
+
+.card-img-top {
+    transition: all 0.3s ease-in-out;
+}
+
+.card-img-top:hover {
+    transform: scale(1.05);
+    box-shadow: 4x 4x 4x black;
+}
+
+#website-card {
+    background-color: rgb(36, 35, 35);
+    color: whitesmoke;
+    text-align: center;
+    max-height: 400px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* Add padding to containers */
+.rgstrcontainer {
+    padding: 15px;
+    background-color: rgb(89, 88, 88);
+    border-radius: 10px;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.rgstrcontainer h1{
+    font-size: 10vh;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.rgstrcontainer p{
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 3vh;
+}
+
+/* Full-width input fields */
+.rgstrcontainer [type=text],
+input[type=age] {
+    width: 50%;
+    padding: 15px;
+    border-radius: 5px;
+    margin: 5px 0 22px 0;
+    display: inline-block;
+    border: white;
+    background: whitesmoke;
+}
+
+.rgstrcontainer [type=text]:focus,
+input[type=password]:focus {
+    background-color: #ddd;
+    outline: none;
+}
+
+/* Overwrite default styles of hr */
+hr {
+    border: 1px white;
+    margin-bottom: 25px;
+}
+
+/* Set a style for the submit button */
+.registerbtn {
+    background-image: linear-gradient(to right,rgb(54, 53, 53),rgb(4, 91, 4));
+    color: white;
+    /* padding: 16px 20px; */
+    border: none;
+    height: 50px;
+    border-radius: 20px;
+    font-size: larger;
+    cursor: pointer;
+    width: 30%;
+    opacity: 0.9;
+}
+
+.registerbtn:hover {
+    opacity: 6;
+    background-image: linear-gradient(to right,  rgb(4, 91, 4),rgb(54, 53, 53),);
+    transition: ease-in-out 0.3s;
+}
+
+/* Add a blue text color to links */
+.rgstrcontainer a {
+    color: dodgerblue;
+}
+
+/* Set a grey background color and center the text of the "sign in" section */
+.container-signin {
+    background-color: grey;
+    margin-top: 20px;
+    border-radius: 20px;
+    height: 100px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    text-align: center;
+}
+
+.registerbox {
+    background-color: antiquewhite;
+    height: 400px;
+    width: 80%;
+}
+
+header.card-header{
+    border: #ddd;
+    background-color: gray;
+}
+
+

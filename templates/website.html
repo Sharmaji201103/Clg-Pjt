@@ -1,0 +1,185 @@
+{% include 'header.html' %}
+{% load static %}
+    <div class="container-fluid">
+        <div class="row">
+            <nav class="navbar">
+                <div class="container-fluid" id="second-navbar">
+                    <span class="navbar-text">
+                        For a limited time, all orders will enjoy free shipping to the India. Shop Now >
+                    </span>
+                </div>
+            </nav>
+        </div>
+
+    </div>
+
+    <div class="container-fluid ">
+        <div class="row">
+            <div id="carouselExampleInterval" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active" data-bs-interval="2000">
+                        <img src="static/photos/razer-wolverine-v2-chroma_action_button.jpg" class="d-block w-100" alt="...">
+                        <div class="carousel-caption d-none d-md-block" style="margin-bottom: 240px;">
+                            <!-- <h1>RAZER WOLVORINE LINE</h1>
+                            <h3>EXPERIENCE THE ALL NEWBEST CONTROLLERS</h3> -->
+                        </div>
+                    </div>
+                    <div class="carousel-item" data-bs-interval="2000">
+                        <img src="static/photos/Laptops/l1.jpg" class="d-block w-100" alt="...">
+                        <div class="carousel-caption d-none d-md-block" style="margin-bottom: 240px;">
+                            <!-- <h1>NEW RAZER BLADE 18 </h1>
+                            <h3>NEW 4K 200HZ MODEL AVAILABLE </h3> -->
+                        </div>
+                    </div>
+                    <div class="carousel-item" data-bs-interval="2000">
+                        <img src="static/photos/controller.jpg" class="d-block w-100" alt="...">
+                        <div class="carousel-caption d-none d-md-block" style="margin-bottom: 240px;">
+                            <!-- <h1>RAZER WOLVORINE V3 PRO</h1>
+                            <H3>FOR THE PRO</H3> -->
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleInterval"
+                    data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleInterval"
+                    data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+
+    </div>
+    <div class="container-fluid mt-3 md-5 sm-5" style="height: auto; width: 100%;" id="containerone">
+        <a
+            href="#">
+            <div class="row md-5 sm-5" id="row1">
+                <h1>RAZER BLACKWIDOW V4 PRO 75%</h1>
+                <h3>Swap.In.Swap.Out</h3>
+                <img src="static/photos/razer-blackwidow-v4-pro-75-homepage-large-2x (1).jpg" alt="" height="100%"
+                    width="100%">
+            </div>
+        </a>
+    </div>
+    <div class="container-fluid mt-3 md-5 sm-5 mb-5" style="height: auto;">
+        <div class="row-md-4" style="text-align: center; color: white;">
+            <h1>Product Categories</h1>
+        </div>
+        <div class="row mt-3">
+            {% for category in links %}
+            <div class="col-md-6 col-lg-4 mt-3">
+                <div class="content"> <a href="#">
+                        <div class="content-overlay"></div> <img 
+                            src="{{category.cat_image.url}}" alt="..." style=" border-radius: 19px; max-height: 270px; width: 450px;">
+                        <div class="content-details fadeIn-bottom">
+                            <h3 class="content-title">{{category.category_name}}</h3>
+                            <p class="content-text"><i class="fa fa-map-marker" ></i> <a href="{{category.get_url}}">Visit</a></p>
+                        </div>
+                    </a> 
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+    </div> 
+    <div class="container-fluid md-5" id="customer-support-main">
+        <div class="row md-5" style="border: 1px solid black; height: 100%;">
+            <div class="col-4" id="customer-support-text">
+                <h1>Why buy direct from here?</h1>
+                <button id="customer-support-text-button">Learn more></button>
+            </div>
+            <div class="col-2" id="customer-support">
+                <button id="customer-support-button"><i class="fa-solid fa-headphones-simple"></i></button>
+            </div>
+            <div class="col-2" id="customer-support">
+                <button id="customer-support-button"><i class="fa-solid fa-truck-ramp-box"></i></button>
+            </div>
+            <div class="col-2" id="customer-support">
+                <button id="customer-support-button"><i class="fa-solid fa-user-gear"></i></button>
+            </div>
+            <div class="col-2" id="customer-support">
+                <button id="customer-support-button"><i class="fa-solid fa-rotate-left"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid mt-5" style="height: auto;;">
+        <div class="row" style="text-align: center;">
+            <h1
+                style="font-size: 50px; color: white;background-color: rgb(34, 32, 32);">
+                Coming soon...</h1>
+        </div>
+        <div class="row mt-4" style="align-items: center;margin-left: 40px;">
+            <div class="col-md-6 col-lg-3" >
+                <div class="card" id="website-card">
+                    <img class="card-img-top" src="static/photos/article 1/a1.jpg" alt="Card image cap" height="100%"
+                        width="100%">
+                    <div class="card-body">
+                        <h2 class="card-title">TITAN FlowDrive cooling engine</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3" >
+                <div class="card" id="website-card">
+                    <img class="card-img-top" src="static/photos/article 1/a2.jpg" alt="Card image cap">
+                    <div class="card-body">
+                        <h2 class="card-title">RM1000x SHIFT 80 PLUS Gold </h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3" >
+                <div class="card"  id="website-card">
+                    <img class="card-img-top" src="static/photos/article 1/a3.jpg" alt="Card image cap">
+                    <div class="card-body">
+                        <h2 class="card-title">AMD Ryzen 5 <br> 9600</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3" >
+                <div class="card"  id="website-card">
+                    <img class="card-img-top" src="static/photos/article 1/a4.jpg" alt="Card image cap" height="170px">
+                    <div class="card-body">
+                        <h2 class="card-title">CORSAIR VENGEANCE</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4" style="align-items: center;margin-left: 40px;">
+            <div class="col-md-6 col-lg-3" id="cardtwo">
+                <div class="card" id="website-card">
+                    <img class="card-img-top" src="static/photos/article 1/a5.jpg" alt="Card image cap" height="100%"
+                        width="100%">
+                    <div class="card-body">
+                        <h2 class="card-title">AMD Zen 5/Ryzen 8000</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3" id="cardtwo">
+                <div class="card" id="website-card">
+                    <img class="card-img-top" src="static/photos/article 1/a6.jpg" alt="Card image cap">
+                    <div class="card-body">
+                        <h2 class="card-title">15th Gen Core Ultra/Arowlake </h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3" id="cardtwo">
+                <div class="card" id="website-card">
+                    <img class="card-img-top" src="static/photos/article 1/a7.jpg" alt="Card image cap">
+                    <div class="card-body">
+                        <h2 class="card-title">AMD Radeon RX 8000 series</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3" id="cardtwo">
+                <div class="card" id="website-card" >
+                    <img class="card-img-top" src="static/photos/article 1/a8.jpg" alt="Card image cap">
+                    <div class="card-body">
+                        <h2 class="card-title">MSI Claw with  <br>Intel</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% include 'footer.html' %}

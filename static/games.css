@@ -1,0 +1,59 @@
+.bebas-neue-regular {
+    font-family: "Bebas Neue", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+
+body {
+    background-image: url('static/photos/wallpaper/homewallpaper.jpg');
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+}
+
+h1 {
+    color: rgb(245, 245, 245);
+    font-family: "Play", sans-serif;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: xxx-large;
+}
+
+p {
+    color: whitesmoke;
+    font-family: "Play", sans-serif;
+    font-size: 19px;
+}
+
+#gamesbanner1 {
+    background-image: url('static/photos/banner/banner15.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 100%;
+    height: 600px;
+    font-family: "Play", sans-serif;
+}
+
+#gamesbannerbutton {
+    background-color: grey;
+    border: none;
+    border-radius: 20px;
+    width: 190px;
+    height: 40px;
+    font-family: "Play", sans-serif;
+    margin-bottom: 20px;
+    font-size: larger;
+    color: white;
+}
+
+#gamebanner2 {
+    background-image: url('/photos/banner/banner16.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 600px;
+    width: 100%;
+    font-family: "Play", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+}

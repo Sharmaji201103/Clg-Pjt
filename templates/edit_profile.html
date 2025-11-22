@@ -1,0 +1,95 @@
+{% include 'header.html' %}
+{% load static %}
+
+{% include 'alerts.html' %}
+<div style="display: flex; min-height: 100vh;">
+
+
+    <!-- Sidebar -->
+
+    <!-- Main Content -->
+    <div style="flex-grow: 1; padding: 30px;">
+
+        <!-- Order Header -->
+        <div style="background-color: #1e1e1e; padding: 20px; border-radius: 10px; margin-bottom: 20px; width: 95%;">
+            <p style="font-size: 16px;border-bottom: 1px solid white;"><strong>Edit your Profile</strong>
+                {{user.full_name}}
+            </p>
+
+            <!-- Delivery & Payment Info -->
+            <div class="row">
+                {% include 'sidebar_dashboard.html' %}
+                <main class="col-md-9">
+
+                    <div class="row">
+                        <div class="text-right">
+                            <img src="{{userprofile.profile_picture.url}}" alt="Profile Picture" width="100"
+                                style="border-radius:50px;">
+                        </div>
+                        <div class="col-md-12">
+                            <form action="{% url 'edit_profile' %}" method="POST" enctype="multipart/form-data">
+                                {% csrf_token %}
+                                <div class="form-row">
+                                    <div class="form-group col-6">
+                                        <label>First Name</label>
+                                        {{user_form.first_name}}
+                                    </div>
+                                    <div class="form-group col-6">
+                                        <label>Last Name</label>
+                                        {{user_form.last_name}}
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group col-md-6">
+                                        <label>Phone Number</label>
+                                        {{user_form.phone_no}}
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label>Profile Picture</label>
+                                        {{profile_form.profile_picture}}
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="form-group col-md-6">
+                                    <label>Address Line 1</label>
+                                    {{profile_form.address_line_1}}
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="form-group col-md-6">
+                                    <label>Address Line 2</label>
+                                    {{profile_form.address_line_2}}
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group col-md-4">
+                                        <label>City</label>
+                                        {{profile_form.city}}
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label>State</label>
+                                        {{profile_form.state}}
+                                    </div>
+                                    <div class="form-group col-md-4">
+                                        <label>Country</label>
+                                        {{profile_form.country}}
+                                    </div>
+                                </div>
+                                <br>
+                                <input type="submit" value="Save" class="btn btn-primary">
+                            </form>
+                        </div>
+                    </div>
+                </main>
+            </div>
+
+        </div>
+
+        <!-- Order Items -->
+    </div>
+</div>
+
+
+
+
+{% include 'footer.html' %}

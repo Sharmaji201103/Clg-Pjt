@@ -1,0 +1,26 @@
+<aside class="col-md-3">
+    <div style="width: 250px; padding: 20px; box-shadow: 2px 0 5px rgba(0,0,0,0.5);">
+
+        <h3 style="color: #fff; margin-bottom: 20px;">Dashboard</h3>
+        <div class="list-group bg-dark" style="margin-bottom: 10px;">
+            <a 
+                class="list-group-item list-group-item-action {% if '/accounts/' == request.path %}active{% endif %}"
+                href="{% url 'dashboard' %}">DashBoard</a>
+            <a 
+                class="list-group-item list-group-item-action {% if '/my_orders/' in request.path %}active{% endif %}"
+                href="{% url 'my_orders' %}">My Orders</a>
+            <a href="{% url 'edit_profile' %}"
+                class="list-group-item list-group-item-action {% if '/edit_profile/' in request.path %}active{% endif %}">Edit
+                Profile</a>
+            <a href="{% url 'change_password' %}"
+                class="list-group-item list-group-item-action {% if '/change_password/' in request.path %}active{% endif %}">Change
+                Password</a>
+        </div>
+        <a type="button" href="{% url 'logout' %}"
+            style="width: 200px;;text-align: center; background-color: #ff3b3b; border: none; padding: 10px; color: white; border-radius: 5px; cursor: pointer;">
+            🔌 Log out
+        </a>
+
+
+    </div>
+</aside>

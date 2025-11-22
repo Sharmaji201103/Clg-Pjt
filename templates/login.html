@@ -1,0 +1,62 @@
+{% include 'header.html' %}
+{% load static %}
+
+<div style="display: flex; justify-content: center; align-items: center; height: 100vh;">
+
+    <div> 
+        {% if request.GET.command == 'verification' %}
+        <div class="container mx-auto alert alert-info text-center" role="alert" style=" width: 100%; max-width: 1024px;">
+            Thank you for registering with us. We have sent you a verification to your email address
+            [{{request.GET.email}}]
+            <br><br>
+            Already verified? <a href="{% url 'login' %}" style="color: #1a73e8;">Login</a>
+        </div>
+
+
+        {% else %}
+
+        <div style="background-color: #1e1e1e;padding: 30px;
+        border-radius: 10px;box-shadow: 0 0 10px rgba(0,0,0,0.5); width: 100%; width: 400px;">
+            <header class="mb-4" style="text-align: center;">
+                <h3 class="card_title">Sign Up</h3>
+            </header>
+            {% include 'alerts.html' %}
+            <form action="{% url 'login' %}" method="POST">
+                {% csrf_token %}
+                <!-- Email -->
+                <div style="margin-bottom: 20px;">
+                    <label for="email" style="display: block; margin-bottom: 5px;">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required
+                        style="
+            width: 100%; padding: 10px;border: 1px solid #444;border-radius: 5px;background-color: #2a2a2a;color: white;outline: none;">
+                </div>
+
+                <!-- Password -->
+                <div style="margin-bottom: 5px;">
+                    <label for="password" style="display: block; margin-bottom: 5px;">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required
+                        style="
+            width: 100%;padding: 10px;border: 1px solid #444;
+            border-radius: 5px;background-color: #2a2a2a;color: white;outline: none;">
+                </div>
+
+                <div style="text-align: right; margin-bottom: 15px;">
+                    <a href="{% url 'forgotpassword' %}" style="color: #1a73e8; font-size: 14px; text-decoration: none;">Forgot Password?</a>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" style=" width: 100%;padding: 10px; background-color: #1a73e8;border: none;border-radius: 5px;color: white;font-size: 16px;cursor: pointer;
+        ">Log In</button>
+
+                <!-- Signup Link -->
+                
+            </form>
+        </div>
+        <p style="text-align: center; margin-top: 15px; color: #ccc;">
+            Don't have an account? <a href="{% url 'register' %}" style="color: #1a73e8; text-decoration: none;">Register</a>
+        </p>
+        {% endif %}
+    </div>
+</div>
+
+{% include 'footer.html' %}
